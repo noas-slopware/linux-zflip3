@@ -3,7 +3,7 @@
 # Steffens (heftig)), which Arch Linux Ports' aarch64 linux (arch-linux-repo.drzee.net) rebuilds,
 # and on linux-hiby-rs6 for the aarch64 parts.
 #
-# Kernel for the Samsung Galaxy Z Flip3 5G (SM-F711N, b2q): kernel.org 7.3.5 plus the patch series
+# Kernel for the Samsung Galaxy Z Flip3 5G (SM-F711N, b2q): kernel.org 7.3.7 plus the patch series
 # from patches/linux on the senpai branch of noas-slopware/linux-zflip3 (patches/linux/held/ is not
 # applied). Config: configs/nura-sm8350.config (the Nura sm8350 config the port started from)
 # merged with configs/b2q.fragment, both from the same tarball, exactly what tools/build-kernel.sh
@@ -16,8 +16,8 @@
 # rust makedepends and no bpftool vmlinux.h.
 
 pkgbase=linux-zflip3
-pkgver=7.3.5
-pkgrel=2
+pkgver=7.3.7
+pkgrel=1
 pkgdesc='Linux for the Samsung Galaxy Z Flip3 5G (SM-F711N)'
 url='https://github.com/noas-slopware/linux-zflip3'
 arch=(aarch64)
@@ -56,7 +56,7 @@ validpgpkeys=(
   647F28654894E3BD457199BE38DBBDC86092693E  # Greg Kroah-Hartman
 )
 # https://www.kernel.org/pub/linux/kernel/v7.x/sha256sums.asc
-sha256sums=('8f293f83d54f0b7b9be56863ebc5e4ea79d73e530b4ae55c572be97ef39f0990'
+sha256sums=('c4cbb90c12f90d59e49320b9ab0b5e7b7de0c15dd56ede5bc0c81ba16b30e59d'
             'SKIP'
             '8142183e365753a5fe57f87b61c9e00b862dee28a0b8be9d74f8ae72e49d059e')
 
