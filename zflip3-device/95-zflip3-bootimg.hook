@@ -1,12 +1,45 @@
 # After mkinitcpio (90-mkinitcpio-install.hook) has built the initramfs: pack the boot image and
-# write it to the recovery partition U-Boot boots from.
+# write it to the recovery partition U-Boot boots from. The first three triggers are
+# mkinitcpio's own, so every initramfs it rebuilds (kmod, firmware, systemd, ...) reaches
+# recovery; the last adds the DT, the kernel command line and this packer.
+[Trigger]
+Type = Path
+Operation = Install
+Operation = Upgrade
+Operation = Remove
+Target = usr/lib/initcpio/*
+Target = usr/lib/firmware/*
+Target = usr/lib/modules/*/extramodules/
+Target = usr/src/*/dkms.conf
+Target = usr/lib/systemd/systemd
+Target = usr/lib/systemd/systemd-udevd
+Target = usr/bin/cryptsetup
+Target = usr/bin/lvm
+Target = usr/bin/mdadm
+Target = usr/bin/pdata_tools
+Target = usr/lib/libcryptsetup.so
+Target = usr/lib/libp11-kit.so
+Target = usr/lib/libpcsclite.so
+Target = usr/lib/modprobe.d/
+
 [Trigger]
 Type = Path
 Operation = Install
 Operation = Upgrade
 Target = usr/lib/modules/*/vmlinuz
+
+[Trigger]
+Type = Package
+Operation = Install
+Operation = Upgrade
+Target = mkinitcpio
+Target = mkinitcpio-git
+
+[Trigger]
+Type = Path
+Operation = Install
+Operation = Upgrade
 Target = usr/lib/modules/*/dtb/qcom/sm8350-samsung-b2q.dtb
-Target = usr/lib/initcpio/*
 Target = usr/share/zflip3/cmdline
 Target = usr/bin/zflip3-bootimg
 

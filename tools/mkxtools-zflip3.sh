@@ -87,6 +87,14 @@ mapfile -t parsed < <(fetch_user bash -euo pipefail -c '
 						c=$(curl -fsSL "$api" | python3 -c "import json, sys; print(json.load(sys.stdin)[\"sha\"])")
 						[ "${c:0:12}" = "$abbrev" ] || { echo "$n: $abbrev resolved to $c" >&2; exit 1; }
 						srcdir_name=$name; echo "git $u $c $name";;
+					git+https://github.com/*"#commit="*) u=${s#git+}; u=${u%%#*}; u=${u%/}
+						[ -n "$name" ] || { name=${u##*/}; name=${name%.git}; }
+						# (solskogen'"'"'s gcc moved to the GitHub mirror on 2026-11) GitHub resolves an
+						# abbreviated hash too
+						r=${u#https://github.com/}; r=${r%.git}
+						c=$(curl -fsSL "https://api.github.com/repos/$r/commits/$abbrev" | python3 -c "import json, sys; print(json.load(sys.stdin)[\"sha\"])")
+						[ "${c:0:12}" = "$abbrev" ] || { echo "$n: $abbrev resolved to $c" >&2; exit 1; }
+						srcdir_name=$name; echo "git $u $c $name";;
 					*://*) echo "$n: source $s?" >&2; exit 1;;
 					*) curl -fsSL -o "$s" "$raw/$s"; echo "${sha256sums[$i]}  $s" | sha256sum -c --quiet; echo "file $s ${sha256sums[$i]}";;
 				esac
@@ -276,7 +284,9 @@ log "assembling $W/xtools"
 	# as /usr/lib/gconv (14 bytes) so only those bytes change (xtools-activate.sh links /opt/zf3/gconv
 	# to lib/gconv; /opt/zflip3/gconv would be 17)
 	cp -a /usr/lib/gconv /xt/lib/gconv
-	[ ! -e /xt/lib/gconv/gconv-modules.cache ]	# would name /usr/lib/gconv; the config files do not
+	# the cache (shipped by glibc since 2026-11) names /usr/lib/gconv; the config files do not, and
+	# without a cache glibc reads them
+	rm -f /xt/lib/gconv/gconv-modules.cache
 	[ ${#2} = ${#3} ]
 	[ "$(LC_ALL=C grep -c -a "$3" /xt/lib/libc.so.6)" = 0 ]
 	LC_ALL=C sed -i "s|$2|$3|g" /xt/lib/libc.so.6

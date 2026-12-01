@@ -29,7 +29,7 @@ pkgname=(
   zflip3-plasma
 )
 pkgver=1
-pkgrel=8
+pkgrel=9
 pkgdesc='Samsung Galaxy Z Flip3 5G (SM-F711N)'
 url='https://github.com/noas-slopware/linux-zflip3'
 arch=(aarch64)
@@ -49,7 +49,7 @@ source=(
 )
 sha256sums=('8142183e365753a5fe57f87b61c9e00b862dee28a0b8be9d74f8ae72e49d059e'
             '5a928b0ae2f8940bd75f12613c7234fd4ae5fecc930fc50b88833b212aa25fd9'
-            '57164bb141e910214b0f174df3910f531ae9eaa8062d36be22d31f1488c73c8d'
+            'f14837452afa4e48a491533734081b52a52ae4babe55119aee6409c266f745a8'
             '2ad358d16b3c369237d3f4b62d7f92c39570c4acbbfdc04997c492c8e7f3d8e4'
             '4ed6ac6759b9c89add216dc2a8a2b97ee249cd4a2891eeb339732242bccdd577'
             '2b9e814d75ef1d3cf023fc479837eb010c48e30d403d15d28a8a4a6207fd5981'
