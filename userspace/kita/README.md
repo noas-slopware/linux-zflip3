@@ -51,8 +51,9 @@ While folded the main panel is DPMS Off, not just backlight 0: `apply_lid`
 runs `qml6 /usr/share/kita/dpms-main-off.qml` on close and `...-on.qml`
 on open, using the Plasma Mobile `DPMSUtil`. Only one helper runs at a time; a
 fold or unfold during a run is applied when it exits. A folded power-key press runs the
-off helper before waking the cover. PowerDevil's profiles use `LidAction=0`
-and `PowerButtonAction=32` (LockScreen); the mobile default
+off helper before waking the cover. PowerDevil's profiles use `LidAction=32`
+and `PowerButtonAction=32` (LockScreen): folding locks the session, and LockScreen only calls
+`SessionManagement::lock()`, so it never touches DPMS; the mobile default
 `ToggleScreenOnOff` would wake the inside.
 
 ## Emergency alerts
